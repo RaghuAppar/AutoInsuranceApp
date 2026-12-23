@@ -20,5 +20,12 @@ jobs:
 
       - name: Build
         run: dotnet build AutoInsuranceApp/AutoInsuranceApi/AutoInsuranceApi.csproj
-        
 
+      - name: Publish
+        run: dotnet publish AutoInsuranceApp/AutoInsuranceApi/AutoInsuranceApi.csproj --no-build --configuration Release --output ./publish
+      - name: Deploy to Azure App Service
+        uses: azure/webapps-deploy@3
+        with:
+          app-name: "EShopWebApp"
+          publish-profile: ${{secrets.AZURE_APP_SERVICE_PUBLISH_PROFILE}}
+          package: "./publish"
