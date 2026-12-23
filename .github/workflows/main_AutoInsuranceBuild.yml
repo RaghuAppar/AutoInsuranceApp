@@ -8,10 +8,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@4.4.0
+        uses: actions/checkout@v4
 
       - name: Setup .NET SDK
-        uses: actions/setup-dotnet@4
+        uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "8.0.x"
 
@@ -25,7 +25,7 @@ jobs:
         run: dotnet publish AutoInsuranceApp/AutoInsuranceApi/AutoInsuranceApi.csproj --no-build --configuration Release --output ./publish
       
       - name: Deploy to Azure App Service
-        uses: azure/webapps-deploy@3
+        uses: azure/webapps-deploy@v3
         with:
           app-name: "EShopWebApp"
           publish-profile: ${{secrets.AZURE_APP_SERVICE_PUBLISH_PROFILE}}
